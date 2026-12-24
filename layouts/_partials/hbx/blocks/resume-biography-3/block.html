@@ -24,9 +24,11 @@
 {{ end }} {{/* CV Download Button */}} {{ $button_raw := index $content "button" }} {{ if and $button_raw (reflect.IsMap $button_raw) }} {{ $button_text := "" }} {{ $button_url := "" }} {{ with index $button_raw "text" }}{{ $button_text = printf "%v" . }}{{ end }} {{ with index $button_raw "url" }}{{ $button_url = printf "%v" . }}{{ end }} {{ $button_text = strings.TrimSpace $button_text }} {{ $button_url = strings.TrimSpace $button_url }} {{ if and $button_text $button_url }} {{ $button_link := $button_url }} {{ $scheme := (urls.Parse $button_link).Scheme }} {{ $target := "" }} {{ if not $scheme }} {{ if not (hasPrefix $button_link "#") }} {{ $button_link = $button_link | relLangURL }} {{ end }} {{ if eq (path.Ext $button_link) ".pdf" }}{{ $target = "target=\"_blank\" rel=\"noopener\"" }}{{ end }} {{ else if in (slice "http" "https") $scheme }} {{ $target = "target=\"_blank\" rel=\"noopener\"" }} {{ end }}
 {{ partial "functions/get_icon" (dict "name" "document-arrow-down" "attributes" "class='w-5 h-5 mr-3'") }} {{ $button_text }}
 {{ end }} {{ end }}
-{{ partial "hbx/blocks/city-slideshow/block.html" . }}
 {{/* Right Column: Flexible span */}}
 {{/* Bio Section */}} {{ $bio_content := "" }} {{ $bio_override_raw := index $content "text" }} {{ if ne $bio_override_raw nil }} {{ $bio_content = printf "%v" $bio_override_raw | emojify | $page.RenderString }} {{ end }} {{ if not $bio_content }} {{ with $profile.bio }}{{ $bio_content = printf "%v" . | emojify | $page.RenderString }}{{ end }} {{ end }} {{ with $bio_content }}
+{{ partial "functions/get_icon" (dict "name" "identification" "attributes" "class='w-6 h-6 text-primary-600 dark:text-primary-400'") }}
+{{ $i18n_about := i18n "about_me" }} {{ $about_default := cond (eq $i18n_about "about_me") "Profile" $i18n_about }} {{ $about_heading := $about_default }} {{ $about_heading_raw := index $headings "about" }} {{ if eq (printf "%T" $about_heading_raw) "string" }} {{ $about_heading_raw = strings.TrimSpace $about_heading_raw }} {{ if ne $about_heading_raw "" }} {{ $about_heading = $about_heading_raw }} {{ end }} {{ end }}
+{{ $about_heading }}
 {{ . }}
 {{ end }} {{/* Education Section */}} {{ $education_raw := $profile.education }} {{ $education := slice }} {{ if reflect.IsSlice $education_raw }} {{ $education = $education_raw }} {{ end }} {{ if gt (len $education) 0 }}
 {{ partial "functions/get_icon" (dict "name" "academic-cap" "attributes" "class='w-6 h-6 text-primary-600 dark:text-primary-400'") }}
