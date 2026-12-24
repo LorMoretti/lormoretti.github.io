@@ -1,116 +1,119 @@
 schema: hugoblox/author/v1
 slug: me
 is_owner: true
+
 name:
-  display: Dr. Alex Johnson
-  given: Alex
-  family: Johnson
-  alternate: ''  # Example: 王伟
-  pronunciation: ''  # Example: Wáng Wěi
-  pronouns: he/him
+  display: Lorenzo Moretti
+  given: Lorenzo
+  family: Moretti
+
 postnominals:
   - PhD
-  - MIEEE
-status:
-  icon: "☕️"
-role: Senior AI Research Scientist
+
+role: Senior Assistant in English Linguistics
+
 bio: |
-  Alex Johnson is a Senior AI Research Scientist at Meta AI. His research
-  has been published in top conferences like NeurIPS and ICML, with over
-  10,000 citations. Alex is passionate about pushing the boundaries of AI
-  while ensuring ethical development.
+  I am a Senior Assistant in English Linguistics at the University of Zurich.
+  My research focuses on grammatical variation and change, with a particular
+  interest in usage-based approaches to language, Construction Grammar,
+  analogy and constructional networks.
+
+  I obtained my PhD in Linguistics from the University of Manchester in 2021,
+  under the supervision of Kersti Börjars and Tine Breban. My doctoral
+  research investigated the emergence of auxiliary do in English, exploring
+  the role of multiple source constructions and multiple factors in
+  language change.
+
+  My current research combines historical corpus linguistics and quantitative
+  methods to investigate the mechanisms underlying grammatical change,
+  with a particular focus on the development of English causative
+  constructions and their relations within the broader constructional network.
 
 affiliations:
-  - name: Meta AI
-    url: https://ai.meta.com/
+  - name: University of Zurich
+    url: https://www.uzh.ch/en.html
 
 links:
   - icon: at-symbol
-    url: mailto:alex.johnson@example.com
-    label: E-mail Me
-  - icon: brands/x
-    url: https://x.com/example
-  - icon: brands/github
-    url: https://github.com/example
-  - icon: brands/linkedin
-    url: https://www.linkedin.com/in/example/
-  - icon: academicons/google-scholar
-    url: https://scholar.google.com/citations?user=example
+    url: mailto:lorenzo.moretti@es.uzh.ch
+    label: Email me
   - icon: academicons/orcid
-    url: https://orcid.org/0000-0002-1825-0097
+    url: https://orcid.org/0000-0003-3873-1880
+  - icon: brands/github
+    url: https://github.com/LorMoretti
 
 interests:
-  - Large Language Models
-  - Computer Vision
-  - Reinforcement Learning
-  - AI Ethics
+  - Historical Linguistics
+  - Usage-based Linguistics
+  - Construction Grammar
+  - Analogy and Language Change
+  - Constructional Networks
+  - Corpus Linguistics
+  - Quantitative Methods
 
 education:
-  - degree: PhD Computer Science
-    institution: Stanford University
-    start: 2015-09-01
-    end: 2019-06-30
+  - degree: PhD in Linguistics
+    institution: University of Manchester
+    start: 2017
+    end: 2021
     summary: |
-      Thesis on scaling laws for neural language models. Published 5 papers in NeurIPS and ICML.
-    button:
-      text: Download dissertation
-      url: /resume.pdf
-      icon: hero/arrow-down-tray
-  - degree: MS Computer Science
-    institution: Carnegie Mellon University
-    start: 2013-09-01
-    end: 2015-05-31
-  - degree: BS Computer Science
-    institution: MIT
-    start: 2009-09-01
-    end: 2013-05-31
+      Thesis: On multiple constructions and multiple factors in
+      language change: The origin of auxiliary do.
+      Supervisors: Prof. Kersti Börjars and Prof. Tine Breban.
+
+  - degree: MA in Modern Literature, Linguistics and Philology
+    institution: University of Rome Tor Vergata
+    start: 2013
+    end: 2016
+    summary: |
+      Graduated with 110 cum laude.
+      Supervisor: Prof. Antonio Filippin.
+
+  - degree: BA in Modern Languages
+    institution: University of Rome Tor Vergata
+    start: 2010
+    end: 2013
+    summary: |
+      Graduated with 110 cum laude.
+      Supervisor: Prof. Antonio Filippin.
 
 experience:
-  - role: Senior AI Research Scientist
-    org: Meta AI
-    start: 2020-01-01
+  - role: Senior Assistant in English Linguistics
+    org: University of Zurich
+    start: 2023
     summary: |
-      Leading research on multimodal AI systems. Contributed to Llama 2 and other open-source models.
-    button:
-      text: View portfolio
-      url: /
-      icon: hero/arrow-down-tray
-  - role: AI Research Intern
-    org: OpenAI
-    start: 2019-06-01
-    end: 2019-12-31
-    summary: |
-      Worked on GPT-3 scaling. Co-authored paper on prompt engineering.
+      Research and teaching in English linguistics, historical linguistics,
+      Construction Grammar and usage-based approaches to language change.
 
-skills:
-  - name: Technical Skills
-    items:
-      - label: Python
-        level: 5
-      - label: Machine Learning
-        level: 5
-      - label: Cloud Computing
-        level: 4
-  - name: Research & Communication
-    items:
-      - label: Academic Writing
-        level: 5
-      - label: Conference Presentations
-        level: 4
-      - label: Grant Proposals
-        level: 4
+  - role: Teaching Assistant
+    org: University of Manchester
+    start: 2017
+    end: 2020
+    summary: |
+      Teaching in English Corpus Linguistics, English Word and Sentence
+      Structure, and History and Varieties of English.
 
 languages:
-  - name: English
+  - name: Italian
     level: 5
     label: Native
-  - name: Spanish
-    level: 4
-    label: Fluent
+  - name: English
+    level: 5
+    label: Near-native
+  - name: German
+    level: 1
+    label: Basic
+  - name: French
+    level: 1
+    label: Basic
 
 awards:
-  - title: Best Paper Award
-    awarder: NeurIPS
-    date: "2022-12-01"
-    summary: Awarded for groundbreaking work on efficient training of large models.
+  - title: Arts and Humanities Research Council Doctoral Training Award
+    awarder: UK Research and Innovation
+    date: "2017"
+    icon: hero/trophy
+
+  - title: President's Doctoral Scholar Award
+    awarder: University of Manchester
+    date: "2017"
     icon: hero/trophy
