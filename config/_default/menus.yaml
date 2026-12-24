@@ -29,7 +29,3 @@ main:
   - name: Teaching
     url: courses/
     weight: 40
-
-  - name: CV
-    url: uploads/cv.pdf
-    weight: 50
