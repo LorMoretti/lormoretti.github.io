@@ -5,13 +5,6 @@ date: 2022-10-24
 type: landing
 
 sections:
-  - block: city-slideshow
-    content:
-      title: ''
-    design:
-      spacing:
-        padding: ['10px', '20px', '0', '20px']
-
   - block: resume-biography-3
     content:
       username: me
@@ -20,7 +13,7 @@ sections:
         text: Download CV
         url: uploads/resume.pdf
       headings:
-        about: ''
+        about: ' '
         education: ''
         interests: ''
     design:
@@ -32,4 +25,11 @@ sections:
       avatar:
         size: medium
         shape: circle
+
+  - block: city-slideshow
+    content:
+      title: ''
+    design:
+      spacing:
+        padding: ['0', '20px', '30px', '20px']
 ---
