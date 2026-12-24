@@ -25,4 +25,14 @@ sections:
       avatar:
         size: medium
         shape: circle
+
+  - block: markdown
+    content:
+      title: ''
+      text: |
+        {{< city-slideshow >}}
+    design:
+      columns: '1'
+      spacing:
+        padding: ['0', '20px', '30px', '20px']
 ---
