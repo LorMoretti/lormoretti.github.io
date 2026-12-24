@@ -26,13 +26,10 @@ sections:
         size: medium
         shape: circle
 
-  - block: markdown
+  - block: city-slideshow
     content:
       title: ''
-      text: |
-        {{< city-slideshow >}}
     design:
-      columns: '1'
       spacing:
         padding: ['0', '20px', '30px', '20px']
 ---
