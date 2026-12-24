@@ -1,0 +1,211 @@
+<style>
+.city-slideshow {
+  position: relative;
+  width: 100%;
+  max-width: 1100px;
+  aspect-ratio: 16 / 9;
+  margin: 20px auto;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #171717;
+}
+
+.city-slideshow .city-slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 1.5s ease-in-out;
+}
+
+.city-slideshow .city-slide.active {
+  opacity: 1;
+}
+
+.city-slideshow .manchester {
+  object-position: center 35%;
+}
+
+.city-slideshow .city-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0,0,0,0.25);
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 38px;
+  height: 38px;
+  font-size: 22px;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.city-slideshow .prev {
+  left: 15px;
+}
+
+.city-slideshow .next {
+  right: 15px;
+}
+
+.city-slideshow .city-dots {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 9px;
+  z-index: 2;
+}
+
+.city-slideshow .city-dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.5);
+  cursor: pointer;
+}
+
+.city-slideshow .city-dot.active {
+  background: white;
+}
+
+.city-slideshow .city-pause {
+  position: absolute;
+  bottom: 12px;
+  right: 15px;
+  background: rgba(0,0,0,0.35);
+  color: white;
+  border: none;
+  border-radius: 5px;
+  padding: 4px 10px;
+  cursor: pointer;
+  z-index: 2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .city-slideshow .city-slide {
+    transition: none;
+  }
+}
+</style>
+
+<div class="city-slideshow" id="city-slideshow">
+
+  {{ $photos := slice
+    (dict "file" "zurich.webp" "alt" "Zurich")
+    (dict "file" "rome-aqueduct.webp" "alt" "Roman aqueduct")
+    (dict "file" "manchester.webp" "alt" "University of Manchester")
+    (dict "file" "mountains.webp" "alt" "Alpine landscape")
+    (dict "file" "rome-forum.webp" "alt" "Roman Forum")
+  }}
+
+  {{ range $i, $photo := $photos }}
+    {{ with resources.Get (printf "media/%s" $photo.file) }}
+      <img
+        src="{{ .RelPermalink }}"
+        alt="{{ $photo.alt }}"
+        class="city-slide {{ if eq $i 0 }}active{{ end }} {{ if eq $i 2 }}manchester{{ end }}"
+      >
+    {{ end }}
+  {{ end }}
+
+  <button type="button" class="city-arrow prev"
+    aria-label="Previous photograph">&#10094;</button>
+
+  <button type="button" class="city-arrow next"
+    aria-label="Next photograph">&#10095;</button>
+
+  <div class="city-dots"></div>
+
+  <button type="button" class="city-pause"
+    aria-label="Pause slideshow">Ⅱ</button>
+
+</div>
+
+<script>
+(function () {
+  const gallery = document.getElementById('city-slideshow');
+  const slides = gallery.querySelectorAll('.city-slide');
+  const dotsContainer = gallery.querySelector('.city-dots');
+  const pauseButton = gallery.querySelector('.city-pause');
+
+  if (!slides.length) return;
+
+  let current = 0;
+  let timer;
+  let paused = window.matchMedia(
+    '(prefers-reduced-motion: reduce)'
+  ).matches;
+
+  slides.forEach((slide, index) => {
+    const dot = document.createElement('button');
+    dot.type = 'button';
+    dot.className = 'city-dot';
+    dot.setAttribute('aria-label', 'Photograph ' + (index + 1));
+    dot.addEventListener('click', () => {
+      show(index);
+      start();
+    });
+    dotsContainer.appendChild(dot);
+  });
+
+  const dots = gallery.querySelectorAll('.city-dot');
+
+  function show(index) {
+    slides[current].classList.remove('active');
+    dots[current].classList.remove('active');
+
+    current = (index + slides.length) % slides.length;
+
+    slides[current].classList.add('active');
+    dots[current].classList.add('active');
+  }
+
+  function start() {
+    clearInterval(timer);
+    if (!paused) {
+      timer = setInterval(() => show(current + 1), 5000);
+    }
+  }
+
+  gallery.querySelector('.prev').onclick = () => {
+    show(current - 1);
+    start();
+  };
+
+  gallery.querySelector('.next').onclick = () => {
+    show(current + 1);
+    start();
+  };
+
+  function updatePauseButton() {
+    pauseButton.textContent = paused ? '▶' : 'Ⅱ';
+    pauseButton.setAttribute(
+      'aria-label',
+      paused ? 'Play slideshow' : 'Pause slideshow'
+    );
+  }
+
+  pauseButton.onclick = () => {
+    paused = !paused;
+    updatePauseButton();
+    start();
+  };
+
+  gallery.addEventListener('mouseenter', () => {
+    clearInterval(timer);
+  });
+
+  gallery.addEventListener('mouseleave', start);
+
+  show(0);
+  updatePauseButton();
+  start();
+})();
+</script>
